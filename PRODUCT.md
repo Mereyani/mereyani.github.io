@@ -58,7 +58,7 @@ All facts come from the owner's CV (`~/Downloads/Mohamed Mereyani_CV_EN (1).pdf`
 - Projects: Hand Signal Classification, Bone Fracture Classification (graduation project), Cataract Classification, Heart Disease Detection, install-from-video. (JobPilot was removed on 2026-10-07 at the owner's request: it did not work.)
 - Languages: Arabic (native), Turkish (fluent), English: Intermediate (B1), technical documentation and academic writing (owner's wording, 2026-12-05).
 - Project years (owner, 2026-12-05): Hand Signal 2024; Bone Fracture and Cataract 2025; TrustFed-TinyIDS 2026.
-- Education dates are years only; the owner has not yet given months.
+- Education dates (owner, 2026-12-05): B.Sc. 09/2021 - 06/2025; M.Sc. from 02/2026.
 
 - Kaggle (`kaggle.com/mereyani`): public notebooks for Bone Fracture (VGG16, 98.2% test accuracy on 506 X-rays), Cataract (VGG16 + 2 conv, 86.6% on 82 images, immature vs mature) and Heart Disease (Naive Bayes 84.0%, KNN 79.8% on 238 records). Figures on the site come from these notebooks; dataset licences: fracture data PDDL, cataract data CC BY-SA 4.0 (credited on the page).
 

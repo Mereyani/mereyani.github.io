@@ -41,13 +41,13 @@ export default {
   ],
   education: [
     {
-      period: "2026 - Present",
+      period: "02/2026 - Present",
       degree: "M.Sc. in Computer Engineering (thesis program)",
       org: "Siirt University, Institute of Science and Technology",
       notes: ["GPA 86.75 / 100"],
     },
     {
-      period: "2021 - 2025",
+      period: "09/2021 - 06/2025",
       degree: "B.Sc. in Computer Engineering",
       org: "Siirt University",
       notes: ["First-ranked student in the Faculty of Engineering", "GPA 3.56 / 4.00"],

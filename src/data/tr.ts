@@ -41,13 +41,13 @@ export default {
   ],
   education: [
     {
-      period: "2026 - Devam ediyor",
+      period: "02/2026 - Devam ediyor",
       degree: "Bilgisayar Mühendisliği Yüksek Lisans (Tezli)",
       org: "Siirt Üniversitesi, Fen Bilimleri Enstitüsü",
       notes: ["Not ortalaması 86,75 / 100"],
     },
     {
-      period: "2021 - 2025",
+      period: "09/2021 - 06/2025",
       degree: "Bilgisayar Mühendisliği Lisans",
       org: "Siirt Üniversitesi",
       notes: ["Mühendislik Fakültesi birincisi", "Not ortalaması 3,56 / 4,00"],
