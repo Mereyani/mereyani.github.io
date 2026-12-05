@@ -5,20 +5,26 @@ import LangSwitch from '../../components/LangSwitch.astro';
 import { dicts, joinList, localeParams, localePath, type Locale } from '../../i18n';
 import { getProjects } from '../../lib/projects';
 import { site } from '../../data/site';
+import { currentTrack, trackConfig } from '../../data/tracks';
 import type { Dict } from '../../data/types';
 
 export const getStaticPaths = localeParams;
 
 type Reference = { name: string; role: string; phone?: string; email: string };
-type Private = { phone: string; references: Record<Locale, Reference[]> };
+type Private = { references: Record<Locale, Reference[]> };
 
 const { locale } = Astro.props as { locale: Locale };
 const t: Dict = dicts[locale];
-// A project already listed under Research (same repository) is not repeated under Projects.
-const researchUrls = new Set(t.research.map((r) => r.url));
-const projects = (await getProjects(locale)).filter((p) => !p.github || !researchUrls.has(p.github));
 
-// Phone and references only appear in the local `npm run cv` private build, never on the public site.
+// The public site and PDFs use the hybrid track; `npm run cv:tracks` builds the others (CV_TRACK).
+const track = currentTrack();
+const config = trackConfig[track];
+const all = await getProjects(locale);
+const bySlug = new Map(all.map((p) => [p.slug, p]));
+const projects = config.projects.map((slug) => bySlug.get(slug)).filter((p) => p !== undefined);
+const skills = config.skills.map((id) => t.skills.find((s) => s.id === id)).filter((s) => s !== undefined);
+
+// References only appear in the local `npm run cv` private build, never on the public site.
 const privateFile = Object.values(import.meta.glob<Private>('../../data/private.local.json', { eager: true, import: 'default' }))[0];
 const priv = process.env.CV_PRIVATE ? privateFile : undefined;
 
@@ -27,21 +33,25 @@ const pdf = `/cv/Mohamed-Mereyani-CV-${locale.toUpperCase()}.pdf`;
 
 // Key figures (98.2%, %98,2) get weight; the text itself is the site's own copy.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const figures = (s: string) => esc(s).replace(/(%\d+[.,]\d+|\d+[.,]\d+%)/g, '<strong>$1</strong>');
+// Hyphenated words never break across lines: PDF text extractors drop a hyphen at a line end
+// ("Host-Level" split over two lines reads as "HostLevel"), which breaks keyword matching.
+const nobr = (html: string) => html.replace(/([^\s<>|]*\w-\w[^\s<>|]*)/g, '<span class="nobr">$1</span>');
+const figures = (s: string) => nobr(esc(s).replace(/(%\d+[.,]\d+|\d+[.,]\d+%)/g, '<strong>$1</strong>'));
 
-// ATS format: one column in reading order, plain-text contact line, standard section names,
-// no photo, no icons, no tables. Order: profile, education, experience, then the rest.
+// ATS format: one column in strict reading order. Every date sits inline on its entry's line,
+// written with an ASCII hyphen, so a parser reads "Org | Place | 07/2024 - 04/2026" as one unit.
+// No photo, icons, tables, floats or right-aligned columns.
 const contact = [
   { text: t.cv.location },
-  { text: site.email, href: `mailto:${site.email}` },
-  ...(priv ? [{ text: priv.phone, href: `tel:${priv.phone.replace(/[^+\d]/g, '')}` }] : []),
-  { text: bare(site.url), href: site.url },
-  { text: bare(site.linkedin), href: site.linkedin },
-  { text: bare(site.github), href: site.github },
+  { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}`, ltr: true },
+  { text: site.email, href: `mailto:${site.email}`, ltr: true },
+  { text: bare(site.url), href: site.url, ltr: true },
+  { text: bare(site.linkedin), href: site.linkedin, ltr: true },
+  { text: bare(site.github), href: site.github, ltr: true },
 ];
 ---
 
-<Layout locale={locale} path="cv" title={t.cv.label} description={t.cv.summary}>
+<Layout locale={locale} path="cv" title={t.cv.label} description={t.cv.summary.hybrid}>
   <div class="cv-page">
     <nav class="cv-bar" aria-label={t.cv.label}>
       <a class="back" href={localePath(locale)}><Icon name="back" />{t.ui.back}</a>
@@ -50,7 +60,7 @@ const contact = [
     </nav>
 
     <main id="content">
-      <article class="cv">
+      <article class="cv" data-track={track}>
         <header class="cv-top">
           <h1>{t.name}</h1>
           {t.name !== site.name && <p class="cv-alt"><bdi lang="en">{site.name}</bdi></p>}
@@ -60,7 +70,7 @@ const contact = [
               contact.map((c, i) => (
                 <>
                   {i > 0 && <span class="cv-sep"> | </span>}
-                  {c.href ? <a href={c.href}><bdi dir={c.text === t.cv.location ? undefined : 'ltr'}>{c.text}</bdi></a> : <span>{c.text}</span>}
+                  {c.href ? <a href={c.href}><bdi dir={c.ltr ? 'ltr' : undefined}>{c.text}</bdi></a> : <span>{c.text}</span>}
                 </>
               ))
             }
@@ -69,7 +79,7 @@ const contact = [
 
         <section>
           <h2>{t.cv.profile}</h2>
-          <p set:html={figures(t.cv.summary)} />
+          <p set:html={figures(t.cv.summary[track])} />
         </section>
 
         <section>
@@ -77,11 +87,8 @@ const contact = [
           {
             t.education.map((e) => (
               <div class="cv-item">
-                <div class="cv-head">
-                  <h3>{e.degree}</h3>
-                  <p class="cv-when"><bdi dir="ltr">{e.period}</bdi></p>
-                </div>
-                <p class="cv-meta">{e.org}</p>
+                <h3>{e.degree}</h3>
+                <p class="cv-meta">{e.org} | <bdi dir="ltr">{e.period}</bdi></p>
                 <p>{e.notes.join(' | ')}</p>
               </div>
             ))
@@ -93,12 +100,9 @@ const contact = [
           {
             t.experience.map((job) => (
               <div class="cv-item">
-                <div class="cv-head">
-                  <h3>{job.role}</h3>
-                  <p class="cv-when"><bdi dir="ltr">{job.period}</bdi></p>
-                </div>
-                <p class="cv-meta">{job.org} | {job.where}</p>
-                <ul class="cv-points">{job.points.map((p) => <li>{p}</li>)}</ul>
+                <h3>{job.role}</h3>
+                <p class="cv-meta">{job.org} | {job.where} | <bdi dir="ltr">{job.period}</bdi></p>
+                <ul class="cv-points">{job.points.map((p) => <li set:html={nobr(esc(p))} />)}</ul>
               </div>
             ))
           }
@@ -108,15 +112,16 @@ const contact = [
           t.research.length > 0 && (
             <section>
               <h2>{t.cv.research}</h2>
-              {t.research.map((r) => (
-                <div class="cv-item">
-                  <div class="cv-head">
-                    <h3>{r.url ? <a href={r.url}>{r.title}</a> : r.title}</h3>
-                    <p class="cv-when"><bdi dir="ltr">{r.year}</bdi></p>
+              {t.research.map((r) => {
+                const line = r.project ? bySlug.get(r.project)?.text.data.cv : undefined;
+                return (
+                  <div class="cv-item">
+                    <h3><bdi lang="en" dir="ltr">{r.url ? <a href={r.url} set:html={nobr(esc(r.title))} /> : <Fragment set:html={nobr(esc(r.title))} />}</bdi></h3>
+                    <p class="cv-meta">{r.authors} | {r.status} | <bdi dir="ltr">{r.year}</bdi></p>
+                    {line && <ul class="cv-points"><li set:html={figures(line)} /></ul>}
                   </div>
-                  <p class="cv-meta">{r.authors} | {r.status}</p>
-                </div>
-              ))}
+                );
+              })}
             </section>
           )
         }
@@ -127,7 +132,8 @@ const contact = [
             projects.map((p) => (
               <div class="cv-item">
                 <h3>
-                  <a href={new URL(localePath(locale, `projects/${p.slug}`), site.url).href}>{p.text.data.title}</a>
+                  <a href={new URL(localePath(locale, `projects/${p.slug}`), site.url).href}>{p.text.data.cvTitle ?? p.text.data.title}</a>
+                  {p.year && <span class="cv-tags"> | <bdi dir="ltr">{p.year}</bdi></span>}
                   <span class="cv-tags"> | <bdi dir="ltr">{p.tags.join(', ')}</bdi></span>
                 </h3>
                 <p set:html={figures(p.text.data.cv ?? p.text.data.summary)} />
@@ -139,7 +145,7 @@ const contact = [
         <section>
           <h2>{t.nav.skills}</h2>
           <ul class="cv-lines">
-            {t.skills.map((s) => <li><strong>{s.group}:</strong> {joinList(locale, s.items)}</li>)}
+            {skills.map((s) => <li><strong>{s.group}:</strong> {joinList(locale, s.items)}</li>)}
           </ul>
         </section>
 

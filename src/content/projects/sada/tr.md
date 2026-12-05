@@ -1,7 +1,8 @@
 ---
 title: Sada · صدى
 summary: Konuşmayı tamamen bilgisayarınızda metne döken, Windows, macOS ve Linux'ta çalışan bir masaüstü uygulaması. YouTube, TikTok, Instagram, X veya 1.000'den fazla siteden bir bağlantı yapıştırın ya da video/ses dosyası bırakın; otomatik dil algılamayla 99 dilde zaman damgalı metin alın.
-cv: "Çevrimdışı konuşmadan metne masaüstü uygulaması (Windows/macOS/Linux): bağlantı veya dosya → cihazda faster-whisper, otomatik algılamalı 99 dil, donanıma göre model seçimi, SRT/VTT dışa aktarma."
+cvTitle: Sada
+cv: "Çevrimdışı konuşmadan metne masaüstü uygulaması (Windows/macOS/Linux): bağlantı veya dosyaları cihazda faster-whisper ile metne döker, otomatik algılamalı 99 dil, donanıma göre model seçimi, SRT/VTT dışa aktarma."
 coverAlt: Sada'nın İngilizce arayüzü; Large v3 Turbo ile yazıya dökülmüş ve dili otomatik algılanmış İngilizce bir klip.
 ---
 

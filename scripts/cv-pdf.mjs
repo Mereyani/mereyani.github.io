@@ -1,6 +1,7 @@
 // Regenerates the one-page CV PDFs with headless Chrome (macOS, Windows or Linux).
 //   public/cv/*.pdf        linked from /cv/, committed
-//   private/*-full.pdf     with phone and references, only if src/data/private.local.json exists (gitignored)
+//   private/*-full.pdf     with references, only if src/data/private.local.json exists (gitignored)
+//   exports/cv/*-<track>.pdf  with --tracks: the ai-ml and software-db variants (gitignored)
 // Set CHROME to the browser binary if it is not in a standard place.
 import { execFile, execFileSync } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -67,5 +68,11 @@ await print('dist', 'public/cv');
 if (existsSync('src/data/private.local.json')) {
   build('.private-dist', { CV_PRIVATE: '1' });
   await print('.private-dist', 'private', '-full');
+}
+if (process.argv.includes('--tracks')) {
+  for (const track of ['ai-ml', 'software-db']) {
+    build('.track-dist', { CV_TRACK: track });
+    await print('.track-dist', 'exports/cv', `-${track}`);
+  }
 }
 build('dist'); // so dist/ ships the fresh public PDFs

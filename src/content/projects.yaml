@@ -25,6 +25,7 @@ install-from-video:
 bone-fracture-classification:
   order: 1
   domain: medical
+  year: 2025
   tags: [Python, TensorFlow, Keras, VGG16, CNN]
   kaggle: https://www.kaggle.com/code/mereyani/bone-fracture-classification-1
   cover: ./projects/bone-fracture-classification/cover.png
@@ -32,6 +33,7 @@ bone-fracture-classification:
 cataract-classification:
   order: 3
   domain: medical
+  year: 2025
   tags: [Python, TensorFlow, Keras, VGG16, CNN]
   kaggle: https://www.kaggle.com/code/mereyani/cataract-classification-86
   cover: ./projects/cataract-classification/cover.png
@@ -39,6 +41,7 @@ cataract-classification:
 hand-signal-classification:
   order: 5
   domain: hardware
+  year: 2024
   tags: [Python, CNN, OpenCV, Arduino]
   # TODO(owner): code link and a photo of the LCD setup not provided yet
 

@@ -12,3 +12,6 @@ dist/
 src/data/private.local.json
 .private-dist/
 private/
+# Track-specific CV exports (npm run cv:tracks) and their builds.
+exports/
+.track-dist/

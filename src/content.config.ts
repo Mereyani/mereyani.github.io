@@ -26,6 +26,7 @@ const projectText = defineCollection({
     title: z.string(),
     summary: z.string(),
     cv: z.string().optional(), // one-line version for the printed CV
+    cvTitle: z.string().optional(), // title on the CV when it differs (EN/TR CVs stay free of Arabic script)
     coverAlt: z.string().optional(),
     role: z.array(z.string()).default([]),
     highlights: z.array(z.string()).default([]),

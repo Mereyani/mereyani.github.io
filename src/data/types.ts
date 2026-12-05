@@ -1,3 +1,5 @@
+import type { Track } from './tracks';
+
 // Every locale file must fill every field, so a missing translation fails `astro check`.
 export interface Dict {
   name: string;
@@ -8,14 +10,15 @@ export interface Dict {
   about: string[];
   experience: { period: string; role: string; org: string; where: string; points: string[]; tags: string[] }[];
   education: { period: string; degree: string; org: string; notes: string[] }[];
-  skills: { group: string; items: string[] }[];
+  skills: { id: 'ai' | 'data' | 'databases' | 'programming' | 'tools'; group: string; items: string[] }[];
   languages: { name: string; level: string }[];
   // CV only. An empty list hides the section.
-  research: { title: string; authors: string; status: string; year: string; url?: string }[];
+  // `project` names the project slug whose `cv:` line is shown under the entry (and not repeated under Projects).
+  research: { title: string; authors: string; status: string; year: string; url?: string; project?: string }[];
   domains: { medical: string; clinical: string; agents: string; hardware: string; security: string };
   cv: {
     label: string;
-    summary: string;
+    summary: Record<Track, string>; // one profile per CV track
     download: string;
     profile: string;
     location: string;

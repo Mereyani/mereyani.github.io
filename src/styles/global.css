@@ -1231,6 +1231,10 @@ article h1 {
   white-space: nowrap;
 }
 
+.cv .nobr {
+  white-space: nowrap;
+}
+
 .cv-contact > .cv-sep {
   color: var(--line);
   white-space: normal;
@@ -1304,6 +1308,10 @@ article h1 {
 }
 
 body:lang(ar) .cv {
+  /* Tested 2026-12-05 with poppler and pypdf: Segoe UI is the only Windows face whose Arabic
+     extracts as plain letters in logical order in both (Arial and Times give Persian yeh/heh forms,
+     IBM Plex reverses word order in pypdf). macOS falls back to IBM Plex Sans Arabic. */
+  --cv-font: 'Segoe UI', 'IBM Plex Sans Arabic', Arial, sans-serif;
   line-height: 1.6;
 }
 
@@ -1368,14 +1376,14 @@ body:lang(ar) .cv {
     width: 210mm;
     max-width: none;
     min-height: 0;
-    padding: 9mm 13mm 6mm;
+    padding: 8mm 13mm 5mm;
     box-shadow: none;
-    font-size: 9.2pt;
-    line-height: 1.3;
+    font-size: 9pt;
+    line-height: 1.28;
   }
 
   .cv h1 {
-    font-size: 20pt;
+    font-size: 19pt;
   }
 
   .cv-title {
@@ -1391,11 +1399,17 @@ body:lang(ar) .cv {
   }
 
   body:lang(ar) .cv {
-    line-height: 1.36;
+    font-size: 8.6pt;
+    line-height: 1.3;
   }
 
   .cv section {
-    margin-top: 0.5rem;
+    margin-top: 0.42rem;
+  }
+
+  /* One line on A4: phone, email, site, LinkedIn and GitHub. */
+  .cv-contact {
+    font-size: 8.3pt;
   }
 
   .cv-item {
@@ -1403,7 +1417,12 @@ body:lang(ar) .cv {
   }
 
   .cv-item + .cv-item {
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
+  }
+
+  .cv-points,
+  .cv-lines {
+    gap: 0.05rem;
   }
 }
 

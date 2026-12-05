@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "cv": "node scripts/cv-pdf.mjs"
+    "cv": "node scripts/cv-pdf.mjs",
+    "cv:tracks": "node scripts/cv-pdf.mjs --tracks"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
