@@ -31,24 +31,97 @@ const priv = process.env.CV_PRIVATE ? privateFile : undefined;
 const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
 const pdf = `/cv/Mohamed-Mereyani-CV-${locale.toUpperCase()}.pdf`;
 
-// Key figures (98.2%, %98,2) get weight; the text itself is the site's own copy.
+// Text on the sheet is built as HTML strings so every line can be shaped for ATS extraction.
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // Hyphenated words never break across lines: PDF text extractors drop a hyphen at a line end
 // ("Host-Level" split over two lines reads as "HostLevel"), which breaks keyword matching.
 const nobr = (html: string) => html.replace(/([^\s<>|]*\w-\w[^\s<>|]*)/g, '<span class="nobr">$1</span>');
-const figures = (s: string) => nobr(esc(s).replace(/(%\d+[.,]\d+|\d+[.,]\d+%)/g, '<strong>$1</strong>'));
+// Key figures (98.2%, %98,2) get weight; the text itself is the site's own copy.
+const bold = (html: string) => html.replace(/(%\d+[.,]\d+|\d+[.,]\d+%)/g, '<strong>$1</strong>');
+
+// Arabic sheet. A PDF keeps only the visual order of glyphs; extractors rebuild the reading order
+// with their own bidi pass. So: (1) every Latin run (term, number, date, URL, with its brackets)
+// is an LTR isolate that does not wrap, (2) neighbouring Latin items split only by " | " are merged
+// into one LTR run, so they read in order, (3) no tashkeel, whose marks extractors detach,
+// (4) the copy avoids brackets around Arabic text, which mirror and come out inverted.
+const isAr = locale === 'ar';
+const LAT = 'A-Za-z0-9İıŞşĞğÜüÖöÇç+#';
+const TOKEN = String.raw`(?:[${LAT}][${LAT}%._/:'’\-]*|\([^()\u0600-\u06FF]+\))`;
+const SEP = String.raw`(?:\s*[,،&]\s*|\s+[-–]\s+|\s*\/\s*|\s+)`;
+const RUN = new RegExp(String.raw`\(?${TOKEN}(?:${SEP}${TOKEN})*\)?`, 'g');
+const count = (s: string, c: string) => s.split(c).length - 1;
+const ltr = (html: string) => `<bdi dir="ltr">${html}</bdi>`;
+const isolate = (s: string) => {
+  let out = '';
+  let last = 0;
+  for (const m of s.matchAll(RUN)) {
+    let start = m.index;
+    let run = m[0];
+    while (count(run, '(') > count(run, ')') && run.startsWith('(')) (run = run.slice(1)), start++;
+    while (count(run, ')') > count(run, '(') && run.endsWith(')')) run = run.slice(0, -1);
+    run = run.replace(/[.,:;،؛]+$/, '');
+    if (!run) continue;
+    // An English gloss stands bare: brackets at a script boundary come out detached or inverted.
+    const shown = /^\([^()]*\)$/.test(run) ? run.slice(1, -1) : run;
+    out += esc(s.slice(last, start)) + ltr(esc(shown));
+    last = start + run.length;
+  }
+  return out + esc(s.slice(last));
+};
+const merge = (html: string) => html.replace(/<\/bdi>(\s*\|\s*)<bdi dir="ltr"[^>]*>/g, '$1');
+// Short isolates never wrap, so a term like "Computer Vision" is never split over two lines.
+const finish = (html: string) =>
+  html.replace(/<bdi dir="ltr"(?: class="nobr")?>((?:(?!<\/?bdi).)*)<\/bdi>/g, (_, inner: string) =>
+    inner.replace(/<[^>]+>/g, '').length <= 34 ? `<bdi dir="ltr" class="nobr">${inner}</bdi>` : ltr(inner),
+  );
+// An Arabic colon right before a Latin run gets a right-to-left mark, so it stays with its label.
+const rlm = (html: string) => html.replace(/([؀-ۿ]):( (?:<[^>]+>)*<bdi)/g, '$1:&rlm;$2');
+/** One piece of sheet text as HTML. */
+const tx = (s: string, figures = false) => {
+  const html = isAr ? rlm(finish(isolate(s.replace(/[\u064B-\u0652\u0670]/g, '')))) : nobr(esc(s));
+  return figures ? bold(html) : html;
+};
+/** Pieces joined with " | ", Latin neighbours merged into one LTR run. */
+const line = (...parts: string[]) => finish(merge(parts.filter(Boolean).join(' | ')));
+const hasArabic = (s: string) => /[\u0600-\u06FF]/.test(s);
 
 // ATS format: one column in strict reading order. Every date sits inline on its entry's line,
 // written with an ASCII hyphen, so a parser reads "Org | Place | 07/2024 - 04/2026" as one unit.
 // No photo, icons, tables, floats or right-aligned columns.
-const contact = [
-  { text: t.cv.location },
-  { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}`, ltr: true },
-  { text: site.email, href: `mailto:${site.email}`, ltr: true },
-  { text: bare(site.url), href: site.url, ltr: true },
-  { text: bare(site.linkedin), href: site.linkedin, ltr: true },
-  { text: bare(site.github), href: site.github, ltr: true },
+const links = [
+  { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
+  { text: site.email, href: `mailto:${site.email}` },
+  { text: bare(site.url), href: site.url },
+  { text: bare(site.linkedin), href: site.linkedin },
+  { text: bare(site.github), href: site.github },
 ];
+const sep = '<span class="cv-sep"> | </span>';
+// The links form one LTR run, so they keep their order in RTL extraction too.
+const linkHtml = links.map((l, i) => (i === 0 ? '' : isAr && i === 2 ? '<br />' : sep) + `<a href="${l.href}">${esc(l.text)}</a>`);
+const contact = `<span>${esc(t.cv.location)}</span>${sep}${ltr(linkHtml.join(''))}`;
+
+const projectHead = (p: (typeof projects)[number]) => {
+  const title = p.text.data.cvTitle ?? p.text.data.title;
+  const href = new URL(localePath(locale, `projects/${p.slug}`), site.url).href;
+  const meta = [p.year ? String(p.year) : '', p.tags.join(', ')].filter(Boolean).join(' | ');
+  if (!isAr) return `<a href="${href}">${tx(title)}</a><span class="cv-tags"> | ${nobr(esc(meta))}</span>`;
+  // Arabic sheet: the Latin end of the title, the year and the tags form one LTR run after the Arabic part.
+  const m = title.match(/^(.*[؀-ۿ])\s+([^؀-ۿ]+)$/);
+  const [arPart, latin] = hasArabic(title) ? (m ? [m[1], m[2]] : [title, '']) : ['', title];
+  const tail = ltr(`${latin ? `<a href="${href}">${esc(latin)}</a> | ` : ''}<span class="cv-tags">${esc(meta)}</span>`);
+  if (!arPart) return tail;
+  // "صدى (Sada)": the bracket opens the LTR run, so it stays attached; otherwise " | " leads into it.
+  return `<a href="${href}">${esc(arPart)}</a>${latin ? ' ' : '<span class="cv-tags"> | </span>'}${tail}`;
+};
+
+// Arabic skills: label, Arabic terms, then the English keywords as one LTR block.
+const skillLine = (s: (typeof skills)[number]) => {
+  if (!isAr) return `<strong>${tx(s.group)}:</strong> ${tx(joinList(locale, s.items))}`;
+  const arabic = s.items.filter(hasArabic).map((i) => tx(i));
+  const latin = s.items.filter((i) => !hasArabic(i)).map((i) => `<span class="nobr">${esc(i)}</span>`);
+  const parts = [arabic.join('، '), latin.length ? ltr(latin.join(', ')) : ''].filter(Boolean);
+  return `<strong>${tx(s.group)}:</strong>${arabic.length ? '' : '&rlm;'} ${merge(parts.join(' | '))}`;
+};
 ---
 
 <Layout locale={locale} path="cv" title={t.cv.label} description={t.cv.summary.hybrid}>
@@ -65,21 +138,12 @@ const contact = [
           <h1>{t.name}</h1>
           {t.name !== site.name && <p class="cv-alt"><bdi lang="en">{site.name}</bdi></p>}
           <p class="cv-title">{t.title}</p>
-          <p class="cv-contact">
-            {
-              contact.map((c, i) => (
-                <>
-                  {i > 0 && <span class="cv-sep"> | </span>}
-                  {c.href ? <a href={c.href}><bdi dir={c.ltr ? 'ltr' : undefined}>{c.text}</bdi></a> : <span>{c.text}</span>}
-                </>
-              ))
-            }
-          </p>
+          <p class="cv-contact" set:html={contact} />
         </header>
 
         <section>
           <h2>{t.cv.profile}</h2>
-          <p set:html={figures(t.cv.summary[track])} />
+          <p set:html={tx(t.cv.summary[track], true)} />
         </section>
 
         <section>
@@ -87,9 +151,9 @@ const contact = [
           {
             t.education.map((e) => (
               <div class="cv-item">
-                <h3>{e.degree}</h3>
-                <p class="cv-meta">{e.org} | <bdi dir="ltr">{e.period}</bdi></p>
-                <p>{e.notes.join(' | ')}</p>
+                <h3 set:html={tx(e.degree)} />
+                <p class="cv-meta" set:html={line(tx(e.org), tx(e.period))} />
+                <p set:html={line(...e.notes.map((n) => tx(n)))} />
               </div>
             ))
           }
@@ -100,9 +164,9 @@ const contact = [
           {
             t.experience.map((job) => (
               <div class="cv-item">
-                <h3>{job.role}</h3>
-                <p class="cv-meta">{job.org} | {job.where} | <bdi dir="ltr">{job.period}</bdi></p>
-                <ul class="cv-points">{job.points.map((p) => <li set:html={nobr(esc(p))} />)}</ul>
+                <h3 set:html={tx(job.role)} />
+                <p class="cv-meta" set:html={isAr ? line(tx(job.where), tx(job.org), tx(job.period)) : line(tx(job.org), tx(job.where), tx(job.period))} />
+                <ul class="cv-points">{job.points.map((p) => <li set:html={tx(p)} />)}</ul>
               </div>
             ))
           }
@@ -113,12 +177,13 @@ const contact = [
             <section>
               <h2>{t.cv.research}</h2>
               {t.research.map((r) => {
-                const line = r.project ? bySlug.get(r.project)?.text.data.cv : undefined;
+                const cvLine = r.project ? bySlug.get(r.project)?.text.data.cv : undefined;
+                const title = nobr(esc(r.title));
                 return (
                   <div class="cv-item">
-                    <h3><bdi lang="en" dir="ltr">{r.url ? <a href={r.url} set:html={nobr(esc(r.title))} /> : <Fragment set:html={nobr(esc(r.title))} />}</bdi></h3>
-                    <p class="cv-meta">{r.authors} | {r.status} | <bdi dir="ltr">{r.year}</bdi></p>
-                    {line && <ul class="cv-points"><li set:html={figures(line)} /></ul>}
+                    <h3><bdi lang="en" dir="ltr">{r.url ? <a href={r.url} set:html={title} /> : <Fragment set:html={title} />}</bdi></h3>
+                    <p class="cv-meta" set:html={isAr ? line(tx(r.status), tx(r.year), tx(r.authors)) : line(tx(r.authors), tx(r.status), tx(r.year))} />
+                    {cvLine && <ul class="cv-points"><li set:html={tx(cvLine, true)} /></ul>}
                   </div>
                 );
               })}
@@ -131,12 +196,8 @@ const contact = [
           {
             projects.map((p) => (
               <div class="cv-item">
-                <h3>
-                  <a href={new URL(localePath(locale, `projects/${p.slug}`), site.url).href}>{p.text.data.cvTitle ?? p.text.data.title}</a>
-                  {p.year && <span class="cv-tags"> | <bdi dir="ltr">{p.year}</bdi></span>}
-                  <span class="cv-tags"> | <bdi dir="ltr">{p.tags.join(', ')}</bdi></span>
-                </h3>
-                <p set:html={figures(p.text.data.cv ?? p.text.data.summary)} />
+                <h3 set:html={projectHead(p)} />
+                <p set:html={tx(p.text.data.cv ?? p.text.data.summary, true)} />
               </div>
             ))
           }
@@ -145,13 +206,13 @@ const contact = [
         <section>
           <h2>{t.nav.skills}</h2>
           <ul class="cv-lines">
-            {skills.map((s) => <li><strong>{s.group}:</strong> {joinList(locale, s.items)}</li>)}
+            {skills.map((s) => <li set:html={skillLine(s)} />)}
           </ul>
         </section>
 
         <section>
           <h2>{t.ui.languages}</h2>
-          <p>{t.languages.map((l, i) => <>{i > 0 && ' | '}<strong>{l.name}:</strong> {l.level}</>)}</p>
+          <p set:html={t.languages.map((l) => `<strong>${tx(l.name)}:</strong> ${tx(l.level)}`).join(' | ')} />
         </section>
 
         {

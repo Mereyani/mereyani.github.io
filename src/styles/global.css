@@ -1450,8 +1450,8 @@ article h1 {
 }
 
 /* Each item stays whole; lines break only at the separators. */
-.cv-contact > a,
-.cv-contact > span {
+.cv-contact a,
+.cv-contact > span:not(.cv-sep) {
   white-space: nowrap;
 }
 
@@ -1459,7 +1459,7 @@ article h1 {
   white-space: nowrap;
 }
 
-.cv-contact > .cv-sep {
+.cv-contact .cv-sep {
   color: var(--line);
   white-space: normal;
 }
@@ -1546,6 +1546,7 @@ body:lang(ar) .cv {
 
 :lang(ar) .cv h2 {
   text-transform: none;
+  font-kerning: none;
 }
 
 /* Phones: same order, smaller margins. Screen only: the A4 print width is under 48rem too. */

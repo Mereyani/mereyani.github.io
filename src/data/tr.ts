@@ -57,7 +57,7 @@ export default {
     { id: 'ai', group: "Yapay zekâ ve makine öğrenmesi", items: ["Derin Öğrenme (Deep Learning, CNN)", "Transfer Öğrenme (Transfer Learning, VGG16)", "Bilgisayarlı Görü (Computer Vision)", "Federe Öğrenme (Federated Learning)", "TinyML (TFLite INT8)", "Anomali Tespiti (Anomaly Detection, Autoencoder)", "Konformal Tahmin (Conformal Prediction)", "Konuşma Tanıma (Speech Recognition, Whisper)", "TensorFlow", "Keras", "scikit-learn", "OpenCV"] },
     { id: 'data', group: "Veri ve bilimsel Python", items: ["NumPy", "Pandas", "SciPy", "Matplotlib"] },
     { id: 'databases', group: "Veritabanı", items: ["Oracle", "PL/SQL (fonksiyonlar, saklı yordamlar / stored procedures)", "SQL", "Veritabanı Şema Tasarımı (Database Design)", "PostgreSQL"] },
-    { id: 'programming', group: "Programlama", items: ["Python", "Delphi", "SQL", "C#", "JavaScript"] },
+    { id: 'programming', group: "Programlama", items: ["Python", "Delphi", "C#", "JavaScript"] },
     { id: 'tools', group: "Sistemler ve araçlar", items: ["Hastane Bilgi Yönetim Sistemi (HBYS)", "Git", "GitHub", "Arduino", "Claude Code"] },
   ],
   languages: [
@@ -80,11 +80,11 @@ export default {
     label: 'Özgeçmiş',
     summary: {
       hybrid:
-        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde Delphi ve Oracle PL/SQL ile yaklaşık iki yıllık üretim deneyimine sahip bilgisayar mühendisi; bilgisayarlı görü (Computer Vision) ve IoT güvenliğinde uygulamalı makine öğrenmesi araştırmacısı. Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansı devam ediyor. %98,2 test doğruluğuna ulaşan bir röntgen kırık sınıflandırıcısı ve IoT ağları için federe öğrenmeli (Federated Learning), TinyML'e uygun bir saldırı tespit çerçevesi geliştirdi (dergi makalesi hazırlık aşamasında).",
+        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde Delphi ve Oracle PL/SQL ile yaklaşık iki yıllık üretim deneyimine sahip bilgisayar mühendisi; bilgisayarlı görü (Computer Vision) ve IoT güvenliğinde uygulamalı makine öğrenmesi araştırmacısı. Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansı devam ediyor. %98,2 test doğruluğuna ulaşan bir röntgen kırık sınıflandırıcısı ve IoT ağları için federe öğrenmeli (Federated Learning), TinyML'e uygun bir saldırı tespit çerçevesi geliştirdim (dergi makalesi hazırlık aşamasında).",
       'ai-ml':
         "Uygulamalı makine öğrenmesi üzerine çalışan bilgisayar mühendisi ve yüksek lisans araştırmacısı: tıbbi görüntülemede derin öğrenme (Deep Learning; VGG16 transfer öğrenme ile röntgen kırık sınıflandırmasında %98,2 test doğruluğu), IoT saldırı tespiti için federe öğrenme (Federated Learning), konformal tahmin (Conformal Prediction) ve TinyML (dergi makalesi hazırlık aşamasında), Whisper ile cihaz üzerinde konuşma tanıma. Mühendislik Fakültesi birincisi; 80'den fazla hastanede kullanılan kurumsal bir hastane bilgi sisteminde yaklaşık iki yıllık üretim deneyimi.",
       'software-db':
-        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde yaklaşık iki yıllık üretim deneyimine sahip yazılım ve veritabanı mühendisi: Delphi ile özellik, modül ve arayüz bileşenleri; Oracle şema genişletmeleri; PL/SQL fonksiyonları ve saklı yordamlar (stored procedures). Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansına devam ediyor ve Python ile masaüstü uygulamaları ve geliştirici araçları geliştiriyor.",
+        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde yaklaşık iki yıllık üretim deneyimine sahip yazılım ve veritabanı mühendisi: Delphi ile özellik, modül ve arayüz bileşenleri; Oracle şema genişletmeleri; PL/SQL fonksiyonları ve saklı yordamlar (stored procedures). Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansına devam ediyorum; Python ile masaüstü uygulamaları ve geliştirici araçları geliştiriyorum.",
     },
     download: 'PDF indir',
     profile: 'Profil',

@@ -42,7 +42,7 @@ export default {
   education: [
     {
       period: "02/2026 - Present",
-      degree: "M.Sc. in Computer Engineering (thesis program)",
+      degree: "M.Sc. in Computer Engineering (Thesis Program)",
       org: "Siirt University, Institute of Science and Technology",
       notes: ["GPA 86.75 / 100"],
     },
@@ -57,7 +57,7 @@ export default {
     { id: 'ai', group: "AI & machine learning", items: ["Deep learning (CNN)", "Transfer learning (VGG16)", "Computer vision", "Federated learning", "TinyML (TFLite INT8)", "Anomaly detection (autoencoders)", "Conformal prediction", "Speech recognition (Whisper)", "TensorFlow", "Keras", "scikit-learn", "OpenCV"] },
     { id: 'data', group: "Data & scientific Python", items: ["NumPy", "Pandas", "SciPy", "Matplotlib"] },
     { id: 'databases', group: "Databases", items: ["Oracle", "PL/SQL (functions, stored procedures)", "SQL", "Database schema design", "PostgreSQL"] },
-    { id: 'programming', group: "Programming", items: ["Python", "Delphi", "SQL", "C#", "JavaScript"] },
+    { id: 'programming', group: "Programming", items: ["Python", "Delphi", "C#", "JavaScript"] },
     { id: 'tools', group: "Systems & tools", items: ["Hospital Information Management Systems (HBYS)", "Git", "GitHub", "Arduino", "Claude Code"] },
   ],
   languages: [

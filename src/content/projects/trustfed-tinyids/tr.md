@@ -1,7 +1,7 @@
 ---
 title: TrustFed-TinyIDS
 summary: IoT ağlarında daha önce görülmemiş saldırıları yalnızca normal trafikle eğitilmiş bir otokodlayıcıyla tespit eden; konformal yanlış alarm kontrolü, federe eğitim ve INT8 TinyML yolu içeren araştırma çerçevesi. Yüksek lisans projesi; dergi makalesi hazırlık aşamasında.
-cv: "IoT saldırı tespiti (TON_IoT): yalnızca normal trafikle eğitilmiş otokodlayıcı, üç yönlü konformal karar (normal trafikte alarm oranı %0,98, hedef %1), FedAvg/FedProx eğitimi ve INT8 TFLite; deney başına 10 tohum."
+cv: "IoT saldırı tespiti (TON_IoT): yalnızca normal trafikle eğitilmiş otokodlayıcı, üç yönlü konformal karar (normal trafikte alarm oranı %0,98, hedef %1), FedAvg/FedProx eğitimi ve INT8 TFLite; deney başına 10 farklı random seed."
 role: [Çerçeveyi tasarladım, tüm deneyleri yürüttüm ve makaleyi yazdım]
 highlights:
   - "Normal trafikte ANOMALY oranı %0,98 (hedef %1); görülmemiş saldırı ailelerine ait akışların %45,6'sı ANOMALY olarak işaretlendi (10 tohum ortalaması)."
