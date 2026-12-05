@@ -74,8 +74,12 @@ const finish = (html: string) =>
   html.replace(/<bdi dir="ltr"(?: class="nobr")?>((?:(?!<\/?bdi).)*)<\/bdi>/g, (_, inner: string) =>
     inner.replace(/<[^>]+>/g, '').length <= 34 ? `<bdi dir="ltr" class="nobr">${inner}</bdi>` : ltr(inner),
   );
-// An Arabic colon right before a Latin run gets a right-to-left mark, so it stays with its label.
-const rlm = (html: string) => html.replace(/([؀-ۿ]):( (?:<[^>]+>)*<bdi)/g, '$1:&rlm;$2');
+// Right-to-left marks keep neutral punctuation on the Arabic side of a Latin run: an Arabic colon
+// before one stays with its label, and a hyphen after one stays between it and the next Arabic word.
+const rlm = (html: string) =>
+  html
+    .replace(/([؀-ۿ]):( (?:<[^>]+>)*<bdi)/g, '$1:&rlm;$2')
+    .replace(/<\/bdi>( [-–] )(?=[؀-ۿ])/g, '</bdi>&rlm;$1');
 /** One piece of sheet text as HTML. */
 const tx = (s: string, figures = false) => {
   const html = isAr ? rlm(finish(isolate(s.replace(/[\u064B-\u0652\u0670]/g, '')))) : nobr(esc(s));
