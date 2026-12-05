@@ -71,9 +71,19 @@ npm run cv
 ```
 
 - `public/cv/Mohamed-Mereyani-CV-{EN,AR,TR}.pdf`: public versions, linked from `/cv/`. Commit these.
-- `private/Mohamed-Mereyani-CV-{EN,AR,TR}-full.pdf`: full versions with phone and references, read from `src/data/private.local.json`. Both are gitignored and never published.
+- `private/Mohamed-Mereyani-CV-{EN,AR,TR}-full.pdf`: full versions with references, read from `src/data/private.local.json`. Both are gitignored and never published.
 
 The script fails if any PDF runs past one page.
+
+### CV tracks
+
+The public PDFs use the `hybrid` track. Two more emphasise one side of the profile, from the same data (`src/data/tracks.ts` picks the profile summary, the projects and the order of skill groups):
+
+```bash
+npm run cv:tracks   # writes exports/cv/Mohamed-Mereyani-CV-{EN,AR,TR}-{ai-ml,software-db}.pdf
+```
+
+`exports/` is gitignored. To preview a track in the browser, build with `CV_TRACK=ai-ml` (or `software-db`).
 
 ## Deploy
 

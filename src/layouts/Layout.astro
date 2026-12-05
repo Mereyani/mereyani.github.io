@@ -1,6 +1,5 @@
 ---
 import '@fontsource-variable/geist';
-import '@fontsource-variable/geist-mono';
 // IBM Plex Sans Arabic: the only Arabic face we tested whose text survives Chrome's PDF export intact
 // (Noto Sans/Naskh Arabic split letters and dots, so ATS parsers read garbage).
 import '@fontsource/ibm-plex-sans-arabic/400.css';
@@ -23,7 +22,7 @@ interface Props {
 
 const { locale, path = '', title, description, jsonld, noindex = false } = Astro.props;
 const t = dicts[locale];
-const pageTitle = title ? `${title} — ${t.name}` : t.meta.title;
+const pageTitle = title ? `${title} | ${t.name}` : t.meta.title;
 const pageDescription = description ?? t.meta.description;
 const url = (l: Locale) => new URL(localePath(l, path), site.url).href;
 ---
@@ -47,8 +46,8 @@ const url = (l: Locale) => new URL(localePath(l, path), site.url).href;
     {locales.filter((l) => l !== locale).map((l) => <meta property="og:locale:alternate" content={ogLocales[l]} />)}
     <meta name="twitter:card" content="summary" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fafafa" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0a" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7f8" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081219" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}

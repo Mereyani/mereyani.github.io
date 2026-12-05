@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import LangSwitch from '../../../components/LangSwitch.astro';
-import { dicts, localeParams, localePath, type Locale } from '../../../i18n';
+import { dicts, joinList, localeParams, localePath, type Locale } from '../../../i18n';
 import { getProjects } from '../../../lib/projects';
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
@@ -41,21 +41,22 @@ const links = [
 
     <main id="content">
       <article data-domain={project.domain}>
-        <p class="domain">{t.domains[project.domain]}</p>
         <h1>{title}</h1>
         <p class="lede">{summary}</p>
 
         <dl class="facts">
+          <dt>{t.ui.area}</dt>
+          <dd><span class="area">{t.domains[project.domain]}</span></dd>
           {
             project.year && (
               <>
                 <dt>{t.ui.year}</dt>
-                <dd class="mono">{project.year}</dd>
+                <dd class="num">{project.year}</dd>
               </>
             )
           }
           <dt>{t.ui.technologies}</dt>
-          <dd><ul class="tags">{project.tags.map((x) => <li>{x}</li>)}</ul></dd>
+          <dd>{joinList(locale, project.tags)}</dd>
         </dl>
 
         {

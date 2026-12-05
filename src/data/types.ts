@@ -47,5 +47,11 @@ export interface Dict {
     year: string;
     notFoundTitle: string;
     notFoundBody: string;
+    downloadCv: string; // hero button: this language's PDF
+    cvBody: string;
+    viewCv: string;
+    allAreas: string; // project filter
+    area: string; // project page fact label
+    research: string; // short nav/heading label
   };
 }

@@ -3,7 +3,7 @@ import type { Dict } from './types';
 export default {
   name: 'Mohamed Mereyani',
   meta: {
-    title: 'Mohamed Mereyani — Computer Engineer',
+    title: 'Mohamed Mereyani | Computer Engineer',
     description:
       'Computer engineer working on hospital information systems, databases and applied AI. M.Sc. student at Siirt University, with projects in medical image classification and AI tools.',
   },
@@ -114,5 +114,11 @@ export default {
     year: 'Year',
     notFoundTitle: 'Page not found',
     notFoundBody: 'This page does not exist. It may have moved.',
+    downloadCv: "Download CV (PDF)",
+    cvBody: "One page, ATS-friendly. Pick a language.",
+    viewCv: "View it online",
+    area: "Area",
+    allAreas: "All",
+    research: "Research",
   },
 } satisfies Dict;

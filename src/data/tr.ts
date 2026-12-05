@@ -3,7 +3,7 @@ import type { Dict } from './types';
 export default {
   name: 'Mohamed Mereyani',
   meta: {
-    title: 'Mohamed Mereyani — Bilgisayar Mühendisi',
+    title: 'Mohamed Mereyani | Bilgisayar Mühendisi',
     description:
       "Hastane bilgi sistemleri, veritabanları ve uygulamalı yapay zekâ üzerine çalışan bilgisayar mühendisi. Siirt Üniversitesi'nde yüksek lisans öğrencisi; tıbbi görüntü sınıflandırma ve yapay zekâ araçları üzerine projeler.",
   },
@@ -114,5 +114,11 @@ export default {
     year: 'Yıl',
     notFoundTitle: 'Sayfa bulunamadı',
     notFoundBody: 'Bu sayfa mevcut değil. Taşınmış olabilir.',
+    downloadCv: "Özgeçmişi indir (PDF)",
+    cvBody: "Tek sayfa, ATS uyumlu. Bir dil seçin.",
+    viewCv: "Çevrimiçi görüntüle",
+    area: "Alan",
+    allAreas: "Tümü",
+    research: "Araştırma",
   },
 } satisfies Dict;
