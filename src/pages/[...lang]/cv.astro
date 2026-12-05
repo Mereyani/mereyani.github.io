@@ -44,6 +44,7 @@ const bold = (html: string) => html.replace(/(%\d+[.,]\d+|\d+[.,]\d+%)/g, '<stro
 // is an LTR isolate that does not wrap, (2) neighbouring Latin items split only by " | " are merged
 // into one LTR run, so they read in order, (3) no tashkeel, whose marks extractors detach,
 // (4) the copy avoids brackets around Arabic text, which mirror and come out inverted.
+// Tested with pdftotext and pypdf on 2026-12-05.
 const isAr = locale === 'ar';
 const LAT = 'A-Za-z0-9İıŞşĞğÜüÖöÇç+#';
 const TOKEN = String.raw`(?:[${LAT}][${LAT}%._/:'’\-]*|\([^()\u0600-\u06FF]+\))`;
@@ -61,14 +62,14 @@ const isolate = (s: string) => {
     while (count(run, ')') > count(run, '(') && run.endsWith(')')) run = run.slice(0, -1);
     run = run.replace(/[.,:;،؛]+$/, '');
     if (!run) continue;
-    // An English gloss stands bare: brackets at a script boundary come out detached or inverted.
-    const shown = /^\([^()]*\)$/.test(run) ? run.slice(1, -1) : run;
-    out += esc(s.slice(last, start)) + ltr(esc(shown));
+    // A run ending in a bracket, like "(UI)", gets a left-to-right mark after it: without one,
+    // pdftotext treats that last bracket as Arabic-side and outputs ") (UI" or ")(UI".
+    out += esc(s.slice(last, start)) + ltr(esc(run) + (run.endsWith(')') ? '&lrm;' : ''));
     last = start + run.length;
   }
   return out + esc(s.slice(last));
 };
-const merge = (html: string) => html.replace(/<\/bdi>(\s*\|\s*)<bdi dir="ltr"[^>]*>/g, '$1');
+const merge = (html: string) => html.replace(/(?:&lrm;)?<\/bdi>(\s*\|\s*)<bdi dir="ltr"[^>]*>/g, '$1');
 // Short isolates never wrap, so a term like "Computer Vision" is never split over two lines.
 const finish = (html: string) =>
   html.replace(/<bdi dir="ltr"(?: class="nobr")?>((?:(?!<\/?bdi).)*)<\/bdi>/g, (_, inner: string) =>

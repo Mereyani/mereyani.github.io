@@ -63,7 +63,7 @@ export default {
   languages: [
     { name: "Arapça", level: "Ana dil" },
     { name: "Türkçe", level: "İleri" },
-    { name: "İngilizce", level: "Temel düzey (A2) - Teknik dokümantasyon okuma" },
+    { name: "İngilizce", level: "Temel düzey (A2)" },
   ],
   research: [
     {

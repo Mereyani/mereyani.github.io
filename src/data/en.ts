@@ -63,7 +63,7 @@ export default {
   languages: [
     { name: "Arabic", level: "Native" },
     { name: "Turkish", level: "Fluent" },
-    { name: "English", level: "Elementary (A2) - Technical documentation reading" },
+    { name: "English", level: "Elementary (A2)" },
   ],
   research: [
     {
