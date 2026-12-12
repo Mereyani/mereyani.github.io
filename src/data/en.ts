@@ -43,7 +43,7 @@ export default {
     {
       period: "02/2026 - Present",
       degree: "M.Sc. in Computer Engineering (Thesis Program)",
-      org: "Siirt University, Institute of Science and Technology",
+      org: "Siirt University, Institute of Natural and Applied Sciences",
       notes: ["GPA 86.75 / 100"],
     },
     {
