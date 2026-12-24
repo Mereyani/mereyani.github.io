@@ -54,10 +54,9 @@ All facts come from the owner's CV (`~/Downloads/Mohamed Mereyani_CV_EN (1).pdf`
 - B.Sc. Computer Engineering, Siirt University, 2021–2025, GPA 3.56/4.00, first-rank student in the Faculty of Engineering.
 - M.Sc. Computer Engineering (thesis program, first year), Siirt University Institute of Natural and Applied Sciences, 2026–present, GPA 86.75/100.
 - Software and Database Specialist, Sinerji Bilişim (Bizmed), 07/2024 - 04/2026, hybrid. Bizmed HBYS is deployed across 80+ hospitals (owner, 2026-12-05). The four experience bullets are the owner's verified wording: he added new PL/SQL functions and maintained existing functions and stored procedures; do not claim new stored procedures.
-- Research: TrustFed-TinyIDS (`github.com/Mereyani/TrustFed-TinyIDS`), M.Sc. project on IoT intrusion detection; journal manuscript in preparation. All figures on the site come from its `RESULTS_SUMMARY.md`; host-level results are simulations and are presented as such.
 - Projects: Hand Signal Classification, Bone Fracture Classification (graduation project), Cataract Classification, Heart Disease Detection, install-from-video. (JobPilot was removed on 2026-10-07 at the owner's request: it did not work.)
 - Languages: Arabic (native), Turkish (fluent), English: Elementary (A2) (owner's wording, 2026-12-05; replaces the earlier B1).
-- Project years (owner, 2026-12-05): Hand Signal 2024; Bone Fracture and Cataract 2025; TrustFed-TinyIDS 2026.
+- Project years (owner, 2026-12-05): Hand Signal 2024; Bone Fracture and Cataract 2025.
 - Education dates (owner, 2026-12-05): B.Sc. 09/2021 - 06/2025; M.Sc. from 02/2026.
 
 - Kaggle (`kaggle.com/mereyani`): public notebooks for Bone Fracture (VGG16, 98.2% test accuracy on 506 X-rays), Cataract (VGG16 + 2 conv, 86.6% on 82 images, immature vs mature) and Heart Disease (Naive Bayes 84.0%, KNN 79.8% on 238 records). Figures on the site come from these notebooks; dataset licences: fracture data PDDL, cataract data CC BY-SA 4.0 (credited on the page).

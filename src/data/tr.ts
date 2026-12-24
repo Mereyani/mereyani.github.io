@@ -22,7 +22,7 @@ export default {
     "Türkiye'de yaşayan bir bilgisayar mühendisiyim. Siirt Üniversitesi'nde tezli Bilgisayar Mühendisliği yüksek lisansının ilk yılındayım; lisansımı da aynı üniversitede Mühendislik Fakültesi birincisi olarak tamamladım.",
     "Yaklaşık iki yıl boyunca Sinerji Bilişim'de, 80'den fazla hastanede kullanılan Bizmed HBYS üzerinde çalıştım: Delphi ile özellikler, modüller ve arayüz bileşenleri geliştirdim; Laboratuvar, Faturalama ve Randevu gibi modüllerde üretim hatalarını giderdim; Oracle veritabanını yeni tablolar, alanlar ve PL/SQL fonksiyonlarıyla genişlettim, mevcut fonksiyon ve prosedürleri güncelledim.",
     'Kendi projelerimin çoğu makine öğrenmesini gerçek problemlere uyguluyor: tıbbi görüntüler ve el hareketleri için evrişimli sinir ağları, klinik veriler üzerinde klasik modeller ve son dönemde yapay zekâ araçları: çevrimdışı çalışan bir konuşmadan metne masaüstü uygulaması ve bir Claude Code becerisi.',
-    'Yüksek lisansta IoT ağları için saldırı tespiti üzerinde çalışıyorum: TrustFed-TinyIDS, yalnızca normal trafikle eğitilen, yanlış alarmları kalibre edilmiş, federe eğitimli ve küçük cihazlar için TinyML sürümü olan bir dedektör. Dergi makalesi hazırlık aşamasında.',
+    'Yüksek lisansta IoT güvenliği için uygulamalı makine öğrenmesi üzerinde çalışıyorum.',
   ],
   experience: [
     {
@@ -65,24 +65,15 @@ export default {
     { name: "Türkçe", level: "İleri" },
     { name: "İngilizce", level: "Temel düzey (A2)" },
   ],
-  research: [
-    {
-      title: 'TrustFed-TinyIDS: Conformal Three-Way Decisions, Federated Training and Host-Level Evidence Accumulation for Unseen and Sparse Attacks in IoT Networks',
-      authors: 'Mohamed Mereyani',
-      status: "Dergi makalesi hazırlık aşamasında; kod GitHub'da açık",
-      year: '2026',
-      url: 'https://github.com/Mereyani/TrustFed-TinyIDS',
-      project: 'trustfed-tinyids',
-    },
-  ],
+  research: [] as Dict['research'],
   domains: { medical: 'Tıbbi görüntüleme', clinical: 'Klinik veri', agents: 'Yapay zekâ araçları', hardware: 'Donanım ve görü', security: 'IoT güvenliği' },
   cv: {
     label: 'Özgeçmiş',
     summary: {
       hybrid:
-        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde Delphi ve Oracle PL/SQL ile yaklaşık iki yıllık üretim deneyimine sahip bilgisayar mühendisi; bilgisayarlı görü (Computer Vision) ve IoT güvenliğinde uygulamalı makine öğrenmesi araştırmacısı. Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansı devam ediyor. %98,2 test doğruluğuna ulaşan bir röntgen kırık sınıflandırıcısı ve IoT ağları için federe öğrenmeli (Federated Learning), TinyML'e uygun bir saldırı tespit çerçevesi geliştirdim (dergi makalesi hazırlık aşamasında).",
+        "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde Delphi ve Oracle PL/SQL ile yaklaşık iki yıllık üretim deneyimine sahip bilgisayar mühendisi; bilgisayarlı görü (Computer Vision) ve IoT güvenliğinde uygulamalı makine öğrenmesi araştırmacısı. Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansı devam ediyor. %98,2 test doğruluğuna ulaşan bir röntgen kırık sınıflandırıcısı geliştirdim.",
       'ai-ml':
-        "Uygulamalı makine öğrenmesi üzerine çalışan bilgisayar mühendisi ve yüksek lisans araştırmacısı: tıbbi görüntülemede derin öğrenme (Deep Learning; VGG16 transfer öğrenme ile röntgen kırık sınıflandırmasında %98,2 test doğruluğu), IoT saldırı tespiti için federe öğrenme (Federated Learning), konformal tahmin (Conformal Prediction) ve TinyML (dergi makalesi hazırlık aşamasında), Whisper ile cihaz üzerinde konuşma tanıma. Mühendislik Fakültesi birincisi; 80'den fazla hastanede kullanılan kurumsal bir hastane bilgi sisteminde yaklaşık iki yıllık üretim deneyimi.",
+        "Uygulamalı makine öğrenmesi üzerine çalışan bilgisayar mühendisi ve yüksek lisans araştırmacısı: tıbbi görüntülemede derin öğrenme (Deep Learning; VGG16 transfer öğrenme ile röntgen kırık sınıflandırmasında %98,2 test doğruluğu), IoT güvenliği için makine öğrenmesi, Whisper ile cihaz üzerinde konuşma tanıma. Mühendislik Fakültesi birincisi; 80'den fazla hastanede kullanılan kurumsal bir hastane bilgi sisteminde yaklaşık iki yıllık üretim deneyimi.",
       'software-db':
         "80'den fazla hastanede kullanılan kurumsal hastane bilgi yönetim sistemi Bizmed HBYS üzerinde yaklaşık iki yıllık üretim deneyimine sahip yazılım ve veritabanı mühendisi: Delphi ile özellik, modül ve arayüz bileşenleri; Oracle şema genişletmeleri; PL/SQL fonksiyonları ve saklı yordamlar (stored procedures). Siirt Üniversitesi Mühendislik Fakültesi birincisi; tezli Bilgisayar Mühendisliği yüksek lisansına devam ediyorum; Python ile masaüstü uygulamaları ve geliştirici araçları geliştiriyorum.",
     },
