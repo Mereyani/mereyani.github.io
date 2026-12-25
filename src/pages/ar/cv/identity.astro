@@ -15,8 +15,8 @@ const locale = 'ar';
 const config = trackConfig.hybrid;
 const all = await getProjects(locale);
 const find = (slug?: string) => all.find((p) => p.slug === slug);
-// All four projects of the public track; three when a research entry needs the room (one A4 page).
-const projects = config.projects.slice(0, t.research.length ? 3 : 4).map(find).filter((p) => p !== undefined);
+// The first three projects of the public track: the Quran section needs the room of the fourth (one A4 page).
+const projects = config.projects.slice(0, 3).map(find).filter((p) => p !== undefined);
 const skills = config.skills.map((id) => t.skills.find((s) => s.id === id)).filter((s) => s !== undefined);
 
 // The ATS sheet names some skills twice, in Arabic and as the English keyword a parser looks for.
@@ -77,6 +77,18 @@ const contact = [
           <section>
             <h2>{t.cv.profile}</h2>
             <p set:html={tx(t.cv.summary.hybrid)} />
+          </section>
+
+          <section class="quran">
+            <h2>{t.cv.quran.title}</h2>
+            <div>
+              {t.cv.quran.items.map((q) => (
+                <div class="item">
+                  <h3>{q.title}</h3>
+                  <p class="row"><span>{q.where}</span><span class="when">{q.when}</span></p>
+                </div>
+              ))}
+            </div>
           </section>
 
           <section>
@@ -160,7 +172,8 @@ const contact = [
 
 <style is:global>
   /* Palette of the new Syrian visual identity, from the official colour sheet on syrianidentity.sy
-     (web.archive.org copy of /brand-elements). Gold text sits on green only: on white it is 2.4:1. */
+     (web.archive.org copy of /brand-elements). Checked against government sites on 2026-12-25: moad.gov.sy
+     sets its header in rgb(0, 38, 35) = Forest with Golden Wheat, mofaex.gov.sy uses Emerald Shadow. Gold text sits on green only: on white it is 2.4:1. */
   .idcv {
     --forest: #002623;
     --emerald: #054239;
@@ -169,7 +182,7 @@ const contact = [
     --charcoal: #161616;
     --stone: #3d3a3b;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 66mm;
+    grid-template-columns: minmax(0, 1fr) 60mm;
     grid-template-rows: auto 1fr;
     width: 100%;
     max-width: 210mm;
@@ -195,7 +208,7 @@ const contact = [
     display: flex;
     align-items: center;
     gap: 9mm;
-    padding: 6mm 11mm;
+    padding: 4.8mm 10mm;
     background: var(--forest);
     border-bottom: 1.2mm solid var(--wheat);
     color: #fff;
@@ -208,9 +221,9 @@ const contact = [
 
   .idcv .role span { color: var(--ivory); font-size: 10.5pt; font-weight: 400; }
 
-  .idcv .main { padding: 6mm 11mm 7mm 7mm; }
-  .idcv .side { padding: 6mm 7mm 6mm 8mm; background: var(--ivory); font-size: 9.6pt; }
-  .idcv section + section { margin-top: 5.5mm; }
+  .idcv .main { padding: 6mm 10mm 7mm 6mm; }
+  .idcv .side { padding: 6mm 6mm 6mm 7mm; background: var(--ivory); font-size: 9.6pt; }
+  .idcv section + section { margin-top: 5.2mm; }
   .idcv .side section + section { margin-top: 7mm; }
   .idcv h2 {
     margin-bottom: 2mm;
@@ -227,9 +240,13 @@ const contact = [
   .idcv :is(.org, .status) { color: var(--charcoal); font-weight: 500; }
   .idcv .note { color: var(--emerald); font-weight: 600; }
   .idcv .item + .item { margin-top: 3.2mm; }
+  .idcv .quran { overflow: hidden; border: 0.35mm solid var(--wheat); border-radius: 1.5mm; }
+  .idcv .quran h2 { margin: 0; padding: 0.8mm 4mm; border: 0; background: var(--forest); color: var(--wheat); }
+  .idcv .quran > div { padding: 2.2mm 4mm 2.6mm; }
+  .idcv .quran .item + .item { margin-top: 2.6mm; }
   .idcv .group + .group { margin-top: 2.6mm; }
-  .idcv .points { margin-top: 1mm; padding-inline-start: 4.5mm; list-style: disc; }
-  .idcv .points li + li { margin-top: 0.8mm; }
+  .idcv .points { display: block; margin-top: 1mm; padding-inline-start: 4.5mm; list-style: disc; }
+  .idcv .points li + li { margin-top: 1.2mm; }
   .idcv .points li::marker { color: var(--wheat); }
   .idcv .levels li { display: flex; justify-content: space-between; gap: 2mm; }
   .idcv .levels b { color: var(--charcoal); font-weight: 600; }
@@ -246,11 +263,14 @@ const contact = [
     .idcv :is(.main, .side) { padding: 1.5rem 1.25rem; font-size: 1rem; line-height: 1.75; }
     .idcv section + section { margin-top: 2rem; }
     .idcv .item + .item { margin-top: 1.25rem; }
+    .idcv .quran h2 { padding: 0.5rem 1rem; }
+    .idcv .quran > div { padding: 1rem; }
+    .idcv .quran .item + .item { margin-top: 1.25rem; }
     .idcv .group + .group { margin-top: 0.75rem; }
     .idcv h2 { margin-bottom: 0.75rem; font-size: 1.375rem; }
     .idcv h3 { font-size: 1.0625rem; }
     .idcv .row { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; }
-    .idcv .when { font-size: 0.9375rem; }
+    .idcv .when { flex: 0 1 auto; font-size: 0.9375rem; }
   }
 
   @media print {

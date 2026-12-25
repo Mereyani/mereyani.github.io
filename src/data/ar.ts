@@ -89,6 +89,34 @@ export default {
       identity: 'بالهوية البصرية',
       identityTitle: 'السيرة الذاتية بالهوية البصرية السورية',
     },
+    // Shown on /ar/cv/identity/ only, at the owner's request (2026-12-25). His account; years marked «تقريباً»
+    // are reconstructed from school grades. The competition: youtube.com/watch?v=4qge-fliRos (took part, no placing).
+    // Khairukum's name is the one it used around 2020 (qj.org.sa); Al-Zahrawain's link to Nabaa is from its own site.
+    quran: {
+      title: 'القرآن الكريم',
+      items: [
+        {
+          title: 'شهادة بحفظ 20 جزءاً من القرآن الكريم (من سورة يونس إلى سورة الناس) بعد اجتياز اختبار',
+          where: 'جمعية خيركم لتحفيظ القرآن الكريم بجدة، حلقات جامع الملك سعود',
+          when: 'سنة 2020',
+        },
+        {
+          title: 'المشاركة في مسابقة جامعة جدة للقرآن الكريم، فرع خمسة أجزاء',
+          where: 'من سورة الأحقاف إلى سورة الناس',
+          when: 'يناير 2019 (1440هـ)',
+        },
+        {
+          title: 'حلقات تحفيظ القرآن الكريم التابعة لجمعية خيركم',
+          where: 'جامع الملك سعود، جدة',
+          when: 'من 2017 إلى 2019 تقريباً (من 1438 إلى 1440هـ)',
+        },
+        {
+          title: 'حلقات مجمع الزهراوين التعليمي التابع لجمعية نبأ',
+          where: 'جامع حرم الغروي، خميس مشيط',
+          when: 'من 2013 إلى 2017 تقريباً (من 1434 إلى 1438هـ)',
+        },
+      ],
+    },
   },
   ui: {
     skip: 'انتقل إلى المحتوى',

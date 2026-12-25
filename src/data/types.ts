@@ -26,6 +26,7 @@ export interface Dict {
     research: string;
     references: string;
     // Only Arabic has a second version of the CV (/ar/cv/identity/).
+    quran?: { title: string; items: { title: string; where: string; when: string }[] };
     versions?: { label: string; ats: string; identity: string; identityTitle: string };
   };
   ui: {
