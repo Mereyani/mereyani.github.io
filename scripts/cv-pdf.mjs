@@ -24,6 +24,8 @@ const chrome = process.env.CHROME ?? (candidates[process.platform] ?? []).find((
 if (!chrome) throw new Error('Chrome not found: set CHROME to the browser binary.');
 
 const pages = { EN: 'cv/', AR: 'ar/cv/', TR: 'tr/cv/' };
+// Public only: the Arabic CV in the colours of the Syrian visual identity, for readers rather than ATS parsers.
+const publicPages = { ...pages, 'AR-identity': 'ar/cv/identity/' };
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
 
 const build = (outDir, env = {}) =>
@@ -42,13 +44,13 @@ function serve(dir) {
   return new Promise((ok) => server.listen(0, '127.0.0.1', () => ok(server)));
 }
 
-async function print(dir, target, suffix = '') {
+async function print(dir, target, suffix = '', list = pages) {
   const server = await serve(dir);
   const { port } = server.address();
   const profile = mkdtempSync(join(tmpdir(), 'cv-chrome-'));
   try {
     mkdirSync(target, { recursive: true });
-    for (const [lang, path] of Object.entries(pages)) {
+    for (const [lang, path] of Object.entries(list)) {
       const out = resolve(`${target}/Mohamed-Mereyani-CV-${lang}${suffix}.pdf`);
       // Own throwaway profile: with the default one, an open Chrome window swallows the job and it never returns.
       // Async: a sync call would block this process's own server and Chrome would wait forever.
@@ -64,7 +66,7 @@ async function print(dir, target, suffix = '') {
 }
 
 build('dist');
-await print('dist', 'public/cv');
+await print('dist', 'public/cv', '', publicPages);
 if (existsSync('src/data/private.local.json')) {
   build('.private-dist', { CV_PRIVATE: '1' });
   await print('.private-dist', 'private', '-full');

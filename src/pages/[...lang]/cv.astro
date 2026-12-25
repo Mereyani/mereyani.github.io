@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Icon from '../../components/Icon.astro';
 import LangSwitch from '../../components/LangSwitch.astro';
+import CvVersions from '../../components/CvVersions.astro';
 import { dicts, joinList, localeParams, localePath, type Locale } from '../../i18n';
 import { getProjects } from '../../lib/projects';
 import { site } from '../../data/site';
@@ -93,8 +94,10 @@ const hasArabic = (s: string) => /[\u0600-\u06FF]/.test(s);
 // ATS format: one column in strict reading order. Every date sits inline on its entry's line,
 // written with an ASCII hyphen, so a parser reads "Org | Place | 07/2024 - 04/2026" as one unit.
 // No photo, icons, tables, floats or right-aligned columns.
+const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
 const links = [
-  { text: site.phone, href: `tel:${site.phone.replace(/[^+\d]/g, '')}` },
+  ...(isAr ? [{ text: site.phoneSyria, href: tel(site.phoneSyria) }] : []),
+  { text: isAr ? `${site.phone} (WhatsApp)` : site.phone, href: tel(site.phone) },
   { text: site.email, href: `mailto:${site.email}` },
   { text: bare(site.url), href: site.url },
   { text: bare(site.linkedin), href: site.linkedin },
@@ -102,7 +105,7 @@ const links = [
 ];
 const sep = '<span class="cv-sep"> | </span>';
 // The links form one LTR run, so they keep their order in RTL extraction too.
-const linkHtml = links.map((l, i) => (i === 0 ? '' : isAr && i === 2 ? '<br />' : sep) + `<a href="${l.href}">${esc(l.text)}</a>`);
+const linkHtml = links.map((l, i) => (i === 0 ? '' : isAr && i === 3 ? '<br />' : sep) + `<a href="${l.href}">${esc(l.text)}</a>`);
 const contact = `<span>${esc(t.cv.location)}</span>${sep}${ltr(linkHtml.join(''))}`;
 
 const projectHead = (p: (typeof projects)[number]) => {
@@ -134,6 +137,7 @@ const skillLine = (s: (typeof skills)[number]) => {
     <nav class="cv-bar" aria-label={t.cv.label}>
       <a class="back" href={localePath(locale)}><Icon name="back" />{t.ui.back}</a>
       <LangSwitch locale={locale} path="cv" />
+      {isAr && <CvVersions current="ats" />}
       <a class="cv-dl" href={pdf} download>{t.cv.download}</a>
     </nav>
 

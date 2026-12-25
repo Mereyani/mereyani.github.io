@@ -1,0 +1,19 @@
+---
+// The two Arabic CVs: the plain ATS sheet and the one in the colours of the Syrian visual identity.
+import t from '../data/ar';
+
+interface Props {
+  current: 'ats' | 'identity';
+}
+const { current } = Astro.props;
+const versions = [
+  { id: 'ats', label: t.cv.versions.ats, href: '/ar/cv/' },
+  { id: 'identity', label: t.cv.versions.identity, href: '/ar/cv/identity/' },
+];
+---
+
+<nav class="langs" aria-label={t.cv.versions.label}>
+  <ul>
+    {versions.map((v) => <li><a href={v.href} aria-current={v.id === current ? 'page' : undefined}>{v.label}</a></li>)}
+  </ul>
+</nav>

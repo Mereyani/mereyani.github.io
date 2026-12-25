@@ -1,0 +1,259 @@
+---
+// Second Arabic CV, for people to read: the colours of the new Syrian visual identity in two columns.
+// /ar/cv/ stays the plain ATS sheet. Both read the same data (src/data/ar.ts and the project files),
+// so they cannot disagree on a fact. `npm run cv` prints this page to its own PDF.
+import Layout from '../../../layouts/Layout.astro';
+import Icon from '../../../components/Icon.astro';
+import CvVersions from '../../../components/CvVersions.astro';
+import t from '../../../data/ar';
+import { joinList, localePath } from '../../../i18n';
+import { getProjects } from '../../../lib/projects';
+import { site } from '../../../data/site';
+import { trackConfig } from '../../../data/tracks';
+
+const locale = 'ar';
+const config = trackConfig.hybrid;
+const all = await getProjects(locale);
+const find = (slug?: string) => all.find((p) => p.slug === slug);
+// All four projects of the public track; three when a research entry needs the room (one A4 page).
+const projects = config.projects.slice(0, t.research.length ? 3 : 4).map(find).filter((p) => p !== undefined);
+const skills = config.skills.map((id) => t.skills.find((s) => s.id === id)).filter((s) => s !== undefined);
+
+// The ATS sheet names some skills twice, in Arabic and as the English keyword a parser looks for.
+// A reader needs them once, so the English echo is left out here.
+const echoes = new Set([
+  'Deep Learning (CNN)', 'Transfer Learning (VGG16)', 'Computer Vision', 'Federated Learning',
+  'Anomaly Detection (Autoencoders)', 'Conformal Prediction', 'Speech Recognition (Whisper)', 'Database Design',
+]);
+const terms = (items: string[]) => items.filter((i) => !echoes.has(i)).map((i) => i.replace(/^([A-Za-z/]+) \(.*\)$/, '$1'));
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Latin phrases, date ranges and percentages each become a left-to-right isolate. */
+const LTR = /\d{2}\/\d{4} - \d{2}\/\d{4}|\d+(?:\.\d+)?%|\([^()\u0600-\u06FF]+\)|[A-Za-zİıŞşĞğÜüÖöÇç][\w#+./'&\-İıŞşĞğÜüÖöÇç]*(?: [A-Za-zİıŞşĞğÜüÖöÇç(][\w#+./'&()\-İıŞşĞğÜüÖöÇç]*)*/g;
+const tx = (s: string) => {
+  let out = '';
+  let last = 0;
+  for (const m of s.matchAll(LTR)) {
+    const run = m[0].replace(/[.,]+$/, '');
+    // Short terms stay whole, so "scikit-learn" never splits over two lines.
+    out += esc(s.slice(last, m.index)) + `<bdi dir="ltr"${run.length <= 30 ? ' class="nobr"' : ''}>${esc(run)}</bdi>`;
+    last = m.index + run.length;
+  }
+  return out + esc(s.slice(last));
+};
+
+const bare = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
+const tel = (n: string) => `tel:${n.replace(/[^+\d]/g, '')}`;
+const contact = [
+  [
+    { text: site.phoneSyria, href: tel(site.phoneSyria) },
+    { text: `${site.phone} (WhatsApp)`, href: tel(site.phone) },
+    { text: site.email, href: `mailto:${site.email}` },
+  ],
+  [site.url, site.github, site.linkedin].map((href) => ({ text: bare(href), href })),
+];
+---
+
+<Layout locale={locale} path="cv/identity" onlyLocale title={t.cv.versions.identityTitle} description={t.cv.summary.hybrid}>
+  <div class="cv-page idcv-page">
+    <nav class="cv-bar" aria-label={t.cv.label}>
+      <a class="back" href={localePath(locale)}><Icon name="back" />{t.ui.back}</a>
+      <CvVersions current="identity" />
+      <a class="cv-dl" href="/cv/Mohamed-Mereyani-CV-AR-identity.pdf" download>{t.cv.download}</a>
+    </nav>
+
+    <main id="content">
+      <article class="idcv">
+        <header>
+          <div>
+            <h1>{t.name}</h1>
+            <p class="latin"><bdi lang="en" dir="ltr">{site.name}</bdi></p>
+            <p class="role">{t.title} <span>| {t.cv.location}</span></p>
+          </div>
+          {contact.map((group) => <ul dir="ltr">{group.map((c) => <li><a href={c.href}>{c.text}</a></li>)}</ul>)}
+        </header>
+
+        <div class="main">
+          <section>
+            <h2>{t.cv.profile}</h2>
+            <p set:html={tx(t.cv.summary.hybrid)} />
+          </section>
+
+          <section>
+            <h2>{t.cv.experience}</h2>
+            {t.experience.map((job) => (
+              <div class="item">
+                <div class="row">
+                  <h3>{job.role}</h3>
+                  <span class="when" set:html={tx(job.period)} />
+                </div>
+                <p class="org" set:html={`${tx(job.org)}، ${tx(job.where)}`} />
+                <ul class="points">{job.points.map((p) => <li set:html={tx(p)} />)}</ul>
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2>{t.nav.projects}</h2>
+            {projects.map((p) => (
+              <div class="item">
+                <div class="row">
+                  <h3><a href={localePath(locale, `projects/${p.slug}`)} set:html={tx(p.text.data.cvTitle ?? p.text.data.title)} /></h3>
+                  <span class="when">{p.year}</span>
+                </div>
+                <p set:html={tx(p.text.data.cv ?? p.text.data.summary)} />
+              </div>
+            ))}
+          </section>
+
+          {t.research.length > 0 && (
+            <section>
+              <h2>{t.cv.research}</h2>
+              {t.research.map((r) => (
+                <div class="item">
+                  <div class="row">
+                    <h3><bdi lang="en" dir="ltr"><a href={r.url}>{r.title.split(':')[0]}</a></bdi></h3>
+                    <span class="when">{r.year}</span>
+                  </div>
+                  <p class="status" set:html={tx(r.status)} />
+                  <p set:html={tx(find(r.project)?.text.data.cv ?? '')} />
+                </div>
+              ))}
+            </section>
+          )}
+        </div>
+
+        <div class="side">
+          <section>
+            <h2>{t.nav.education}</h2>
+            {t.education.map((e) => (
+              <div class="item">
+                <h3>{e.degree}</h3>
+                <p>{e.org}</p>
+                <p set:html={tx(e.period)} />
+                {e.notes.map((n) => <p class="note">{n}</p>)}
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2>{t.nav.skills}</h2>
+            {skills.map((s) => (
+              <div class="group">
+                <h3>{s.group}</h3>
+                <p set:html={joinList(locale, terms(s.items).map(tx))} />
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2>{t.ui.languages}</h2>
+            <ul class="levels">
+              {t.languages.map((l) => <li><b>{l.name}</b><span set:html={tx(l.level)} /></li>)}
+            </ul>
+          </section>
+        </div>
+      </article>
+    </main>
+  </div>
+</Layout>
+
+<style is:global>
+  /* Palette of the new Syrian visual identity, from the official colour sheet on syrianidentity.sy
+     (web.archive.org copy of /brand-elements). Gold text sits on green only: on white it is 2.4:1. */
+  .idcv {
+    --forest: #002623;
+    --emerald: #054239;
+    --wheat: #b9a779;
+    --ivory: #edebe0;
+    --charcoal: #161616;
+    --stone: #3d3a3b;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 66mm;
+    grid-template-rows: auto 1fr;
+    width: 100%;
+    max-width: 210mm;
+    min-height: 297mm;
+    margin-inline: auto;
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--line);
+    color: var(--stone);
+    color-scheme: light;
+    font-family: 'IBM Plex Sans Arabic', sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.6;
+  }
+  .idcv :is(h1, h2, h3, p, ul) { margin: 0; padding: 0; max-width: none; letter-spacing: 0; text-wrap: pretty; }
+  .idcv ul { list-style: none; }
+  .idcv li { margin: 0; }
+  .idcv .nobr { white-space: nowrap; }
+  .idcv a { color: inherit; text-decoration: none; }
+  .idcv a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+
+  .idcv > header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 9mm;
+    padding: 6mm 11mm;
+    background: var(--forest);
+    border-bottom: 1.2mm solid var(--wheat);
+    color: #fff;
+  }
+  .idcv > header > div { margin-inline-end: auto; }
+  .idcv > header ul { font-size: 9.4pt; line-height: 1.8; text-align: left; white-space: nowrap; }
+  .idcv h1 { color: #fff; font-size: 25pt; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .idcv .latin { color: var(--ivory); font-size: 10.5pt; line-height: 1.4; }
+  .idcv .role { color: var(--wheat); font-size: 13pt; font-weight: 600; line-height: 1.5; }
+
+  .idcv .role span { color: var(--ivory); font-size: 10.5pt; font-weight: 400; }
+
+  .idcv .main { padding: 6mm 11mm 7mm 7mm; }
+  .idcv .side { padding: 6mm 7mm 6mm 8mm; background: var(--ivory); font-size: 9.6pt; }
+  .idcv section + section { margin-top: 5.5mm; }
+  .idcv .side section + section { margin-top: 7mm; }
+  .idcv h2 {
+    margin-bottom: 2mm;
+    padding-bottom: 0.6mm;
+    border-bottom: 0.45mm solid var(--wheat);
+    color: var(--emerald);
+    font-size: 12.5pt;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .idcv h3 { color: var(--charcoal); font-size: 10.2pt; font-weight: 600; line-height: 1.5; }
+  .idcv .row { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+  .idcv .when { flex: none; color: var(--emerald); font-size: 9.4pt; font-weight: 500; }
+  .idcv :is(.org, .status) { color: var(--charcoal); font-weight: 500; }
+  .idcv .note { color: var(--emerald); font-weight: 600; }
+  .idcv .item + .item { margin-top: 3.2mm; }
+  .idcv .group + .group { margin-top: 2.6mm; }
+  .idcv .points { margin-top: 1mm; padding-inline-start: 4.5mm; list-style: disc; }
+  .idcv .points li + li { margin-top: 0.8mm; }
+  .idcv .points li::marker { color: var(--wheat); }
+  .idcv .levels li { display: flex; justify-content: space-between; gap: 2mm; }
+  .idcv .levels b { color: var(--charcoal); font-weight: 600; }
+
+  /* Phones: one column at a reading size; the page is no longer A4 there. */
+  @media screen and (max-width: 48rem) {
+    .idcv { display: block; min-height: 0; font-size: 1rem; }
+    .idcv > header { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 1.5rem 1.25rem; }
+    .idcv > header > div { margin-bottom: 0.75rem; }
+    .idcv > header ul { max-width: 100%; font-size: 0.875rem; text-align: right; white-space: normal; overflow-wrap: anywhere; }
+    .idcv h1 { font-size: 2.25rem; }
+    .idcv .latin { font-size: 1rem; }
+    .idcv .role { font-size: 1.25rem; }
+    .idcv :is(.main, .side) { padding: 1.5rem 1.25rem; font-size: 1rem; line-height: 1.75; }
+    .idcv section + section { margin-top: 2rem; }
+    .idcv .item + .item { margin-top: 1.25rem; }
+    .idcv .group + .group { margin-top: 0.75rem; }
+    .idcv h2 { margin-bottom: 0.75rem; font-size: 1.375rem; }
+    .idcv h3 { font-size: 1.0625rem; }
+    .idcv .row { flex-wrap: wrap; column-gap: 1rem; row-gap: 0; }
+    .idcv .when { font-size: 0.9375rem; }
+  }
+
+  @media print {
+    .idcv { width: 210mm; box-shadow: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>

@@ -25,6 +25,8 @@ export interface Dict {
     experience: string;
     research: string;
     references: string;
+    // Only Arabic has a second version of the CV (/ar/cv/identity/).
+    versions?: { label: string; ats: string; identity: string; identityTitle: string };
   };
   ui: {
     skip: string;

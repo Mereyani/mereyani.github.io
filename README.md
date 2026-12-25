@@ -71,6 +71,7 @@ npm run cv
 ```
 
 - `public/cv/Mohamed-Mereyani-CV-{EN,AR,TR}.pdf`: public versions, linked from `/cv/`. Commit these.
+- `public/cv/Mohamed-Mereyani-CV-AR-identity.pdf`: the second Arabic CV, printed from `/ar/cv/identity/` (`src/pages/ar/cv/identity.astro`): same data, two columns, colours of the new Syrian visual identity. For people to read; send the plain one to ATS forms. Commit it too.
 - `private/Mohamed-Mereyani-CV-{EN,AR,TR}-full.pdf`: full versions with references, read from `src/data/private.local.json`. Both are gitignored and never published.
 
 The script fails if any PDF runs past one page.
