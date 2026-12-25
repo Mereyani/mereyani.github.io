@@ -2,6 +2,7 @@
 // Second Arabic CV, for people to read: the colours of the new Syrian visual identity in two columns.
 // /ar/cv/ stays the plain ATS sheet. Both read the same data (src/data/ar.ts and the project files),
 // so they cannot disagree on a fact. `npm run cv` prints this page to its own PDF.
+import '@fontsource/amiri/arabic-700.css'; // classical Naskh, for the heading القرآن الكريم only
 import Layout from '../../../layouts/Layout.astro';
 import Icon from '../../../components/Icon.astro';
 import CvVersions from '../../../components/CvVersions.astro';
@@ -74,11 +75,6 @@ const contact = [
         </header>
 
         <div class="main">
-          <section>
-            <h2>{t.cv.profile}</h2>
-            <p set:html={tx(t.cv.summary.hybrid)} />
-          </section>
-
           <section class="quran">
             <h2>{t.cv.quran.title}</h2>
             <div>
@@ -89,6 +85,11 @@ const contact = [
                 </div>
               ))}
             </div>
+          </section>
+
+          <section>
+            <h2>{t.cv.profile}</h2>
+            <p set:html={tx(t.cv.summary.hybrid)} />
           </section>
 
           <section>
@@ -171,12 +172,15 @@ const contact = [
 </Layout>
 
 <style is:global>
-  /* Palette of the new Syrian visual identity, from the official colour sheet on syrianidentity.sy
-     (web.archive.org copy of /brand-elements). Checked against government sites on 2026-12-25: moad.gov.sy
-     sets its header in rgb(0, 38, 35) = Forest with Golden Wheat, mofaex.gov.sy uses Emerald Shadow. Gold text sits on green only: on white it is 2.4:1. */
+  /* Green and gold of the new Syrian visual identity, no ornament (owner, 2026-12-25). Emerald Shadow, Golden Wheat,
+     Ivory Mist, Charcoal and Stone are from the official colour sheet (archived syrianidentity.sy/brand-elements).
+     The owner found Forest #002623 and Emerald Shadow too dark for the header, and Mountain Teal #428177 cannot
+     carry gold (1.9:1), so large areas use the mid green of mofaex.gov.sy. A pale gold (#ded2b3) looked faded there: the title
+     is a saturated gold (4.6:1) and the Quran heading white over a gold rule (7.1:1), both larger and bolder. */
   .idcv {
-    --forest: #002623;
     --emerald: #054239;
+    --mid: #0b6456;
+    --gold-rich: #f2cc6b;
     --wheat: #b9a779;
     --ivory: #edebe0;
     --charcoal: #161616;
@@ -208,26 +212,29 @@ const contact = [
     display: flex;
     align-items: center;
     gap: 9mm;
-    padding: 4.8mm 10mm;
-    background: var(--forest);
+    padding: 3.5mm 10mm;
+    background: var(--mid);
     border-bottom: 1.2mm solid var(--wheat);
     color: #fff;
   }
+  /* The ornament keeps to its own strip, so no text ever sits on it. */
   .idcv > header > div { margin-inline-end: auto; }
-  .idcv > header ul { font-size: 9.4pt; line-height: 1.8; text-align: left; white-space: nowrap; }
-  .idcv h1 { color: #fff; font-size: 25pt; font-weight: 700; line-height: 1.35; white-space: nowrap; }
-  .idcv .latin { color: var(--ivory); font-size: 10.5pt; line-height: 1.4; }
-  .idcv .role { color: var(--wheat); font-size: 13pt; font-weight: 600; line-height: 1.5; }
+  .idcv > header ul { font-size: 9.4pt; font-weight: 500; line-height: 1.8; text-align: left; white-space: nowrap; }
+  .idcv h1 { color: #fff; font-size: 21.5pt; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+  .idcv .latin { color: #fff; font-size: 10.5pt; line-height: 1.4; }
+  .idcv .role { color: var(--gold-rich); font-size: 14pt; font-weight: 700; line-height: 1.39; }
 
-  .idcv .role span { color: var(--ivory); font-size: 10.5pt; font-weight: 400; }
+  .idcv .role span { color: #fff; font-size: 10.5pt; font-weight: 400; }
 
-  .idcv .main { padding: 6mm 10mm 7mm 6mm; }
-  .idcv .side { padding: 6mm 6mm 6mm 7mm; background: var(--ivory); font-size: 9.6pt; }
-  .idcv section + section { margin-top: 5.2mm; }
-  .idcv .side section + section { margin-top: 7mm; }
+  .idcv .main { padding: 5.5mm 10mm 5.5mm 6mm; }
+  .idcv .side { padding: 5.5mm 6mm 5.5mm 7mm; background: var(--ivory); font-size: 9.6pt; }
+  .idcv section + section { margin-top: 4.9mm; }
+  .idcv .side section + section { margin-top: 10mm; }
+  .idcv .side .item + .item { margin-top: 4.5mm; }
+  .idcv .side .group + .group { margin-top: 3.8mm; }
   .idcv h2 {
-    margin-bottom: 2mm;
-    padding-bottom: 0.6mm;
+    margin-bottom: 1.7mm;
+    padding-bottom: 1mm;
     border-bottom: 0.45mm solid var(--wheat);
     color: var(--emerald);
     font-size: 12.5pt;
@@ -239,14 +246,29 @@ const contact = [
   .idcv .when { flex: none; color: var(--emerald); font-size: 9.4pt; font-weight: 500; }
   .idcv :is(.org, .status) { color: var(--charcoal); font-weight: 500; }
   .idcv .note { color: var(--emerald); font-weight: 600; }
-  .idcv .item + .item { margin-top: 3.2mm; }
-  .idcv .quran { overflow: hidden; border: 0.35mm solid var(--wheat); border-radius: 1.5mm; }
-  .idcv .quran h2 { margin: 0; padding: 0.8mm 4mm; border: 0; background: var(--forest); color: var(--wheat); }
+  .idcv .item + .item { margin-top: 2.8mm; }
+  .idcv .quran { overflow: hidden; border: 0.35mm solid var(--wheat); border-top-width: 0.9mm; border-radius: 1mm; }
+/* The most honoured words on the page: Naskh, the largest text, first, with clear space around the ink.
+     Deep green on ivory between gold rules, so they do not repeat the name's banner. */
+  .idcv .quran h2 {
+    margin: 0;
+    padding: 0;
+    height: 16.6mm;
+    border: 0;
+    border-bottom: 0.35mm solid var(--wheat);
+    background: #f7f3ea;
+    color: var(--emerald);
+    font-family: 'Amiri', serif;
+    font-size: 26pt;
+    font-weight: 700;
+    line-height: 15.7mm; /* shorter than the box: it lifts the ink to the optical centre (measured in the PDF) */
+    text-align: center;
+  }
   .idcv .quran > div { padding: 2.2mm 4mm 2.6mm; }
-  .idcv .quran .item + .item { margin-top: 2.6mm; }
+  .idcv .quran .item + .item { margin-top: 2.3mm; }
   .idcv .group + .group { margin-top: 2.6mm; }
   .idcv .points { display: block; margin-top: 1mm; padding-inline-start: 4.5mm; list-style: disc; }
-  .idcv .points li + li { margin-top: 1.2mm; }
+  .idcv .points li + li { margin-top: 0.8mm; }
   .idcv .points li::marker { color: var(--wheat); }
   .idcv .levels li { display: flex; justify-content: space-between; gap: 2mm; }
   .idcv .levels b { color: var(--charcoal); font-weight: 600; }
@@ -263,7 +285,7 @@ const contact = [
     .idcv :is(.main, .side) { padding: 1.5rem 1.25rem; font-size: 1rem; line-height: 1.75; }
     .idcv section + section { margin-top: 2rem; }
     .idcv .item + .item { margin-top: 1.25rem; }
-    .idcv .quran h2 { padding: 0.5rem 1rem; }
+    .idcv .quran h2 { height: auto; padding: 0.25rem 0 0.5rem; font-size: 2.5rem; line-height: 1.6; }
     .idcv .quran > div { padding: 1rem; }
     .idcv .quran .item + .item { margin-top: 1.25rem; }
     .idcv .group + .group { margin-top: 0.75rem; }
